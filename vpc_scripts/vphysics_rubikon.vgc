@@ -1,0 +1,15 @@
+//-----------------------------------------------------------------------------
+//	VPHYSICS_RUBIKON.VGC
+//-----------------------------------------------------------------------------
+
+$Project "vphysics_rubikon"
+{
+	"vphysics_rubikon\vphysics_rubikon.vpc"
+}
+
+$Group "rubikon"
+{
+	"mathlib"
+	"tier1"
+	"vphysics_rubikon"
+}

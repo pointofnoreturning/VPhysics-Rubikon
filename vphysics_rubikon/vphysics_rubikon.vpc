@@ -1,0 +1,238 @@
+//-----------------------------------------------------------------------------
+//	VPHYSICS_RUBIKON.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+$Macro RUBIKONDIR	"$SRCDIR\thirdparty\rubikon"
+$Macro QUICKHULLDIR	"$SRCDIR\thirdparty\quickhull"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE;$SRCDIR\public;$RUBIKONDIR\externals\taskflow"
+		$GCC_ExtraCxxCompilerFlags			"$BASE -std=c++20 -Wno-error=return-type"	[$POSIX]
+	}
+
+	$Compiler [$WINDOWS]
+	{
+		$LanguageStandard					"ISO C++20 Standard (/std:c++20)"
+		$EnableC++Exceptions				"Yes (/EHsc)"
+		$PreprocessorDefinitions			"$BASE;NOMINMAX"
+		$AdditionalOptions					"$BASE /Zc:threadSafeInit"
+	}
+}
+
+$Project "vphysics_rubikon"
+{
+	$Folder	"Source Files"
+	{
+		$File	"$SRCDIR\public\filesystem_helpers.cpp"
+
+		$File	"vrn_collide_trace.cpp"
+		$File	"vrn_collision.cpp"
+		$File	"vrn_collision_query.cpp"
+		$File	"vrn_collision_set.cpp"
+		$File	"vrn_constraint.cpp"
+		$File	"vrn_constraint_group.cpp"
+		$File	"vrn_contact_listener.cpp"
+		$File	"vrn_debugrender.cpp"
+		$File	"vrn_drag_controller.cpp"
+		$File	"vrn_environment.cpp"
+		$File	"vrn_fluid_controller.cpp"
+		$File	"vrn_friction_snapshot.cpp"
+		$File	"vrn_keyparser.cpp"
+		$File	"vrn_motion_controller.cpp"
+		$File	"vrn_object.cpp"
+		$File	"vrn_object_hash.cpp"
+		$File	"vrn_physcollide.cpp"
+		$File	"vrn_physics.cpp"
+		$File	"vrn_player_controller.cpp"
+		$File	"vrn_saverestore.cpp"
+		$File	"vrn_shadow_controller.cpp"
+		$File	"vrn_source1_trace.cpp"
+		$File	"vrn_spring.cpp"
+		$File	"vrn_surfaceprops.cpp"
+		$File	"vrn_trace_visualizer.cpp"
+		$File	"vrn_vehicle_controller.cpp"
+		$File	"vrn_vehicle_system_airboat.cpp"
+		$File	"vrn_vehicle_system_wheels.cpp"
+
+		$Folder	"Rubikon"
+		{
+			$File	"$RUBIKONDIR\body.cpp"
+			$File	"$RUBIKONDIR\broadphase.cpp"
+			$File	"$RUBIKONDIR\bvh.cpp"
+			$File	"$RUBIKONDIR\capsuleshape.cpp"
+			$File	"$RUBIKONDIR\clipping.cpp"
+			$File	"$RUBIKONDIR\collide.cpp"
+			$File	"$RUBIKONDIR\contact.cpp"
+			$File	"$RUBIKONDIR\convexcontact.cpp"
+			$File	"$RUBIKONDIR\distancejoint.cpp"
+			$File	"$RUBIKONDIR\dynamictree.cpp"
+			$File	"$RUBIKONDIR\event.cpp"
+			$File	"$RUBIKONDIR\geometry.cpp"
+			$File	"$RUBIKONDIR\gjk.cpp"
+			$File	"$RUBIKONDIR\gjkfeatures.cpp"
+			$File	"$RUBIKONDIR\hull.cpp"
+			$File	"$RUBIKONDIR\hullshape.cpp"
+			$File	"$RUBIKONDIR\island.cpp"
+			$File	"$RUBIKONDIR\joint.cpp"
+			$File	"$RUBIKONDIR\manifold.cpp"
+			$File	"$RUBIKONDIR\mass.cpp"
+			$File	"$RUBIKONDIR\meshcontact.cpp"
+			$File	"$RUBIKONDIR\meshshape.cpp"
+			$File	"$RUBIKONDIR\prismaticjoint.cpp"
+			$File	"$RUBIKONDIR\pulley.cpp"
+			$File	"$RUBIKONDIR\revolutejoint.cpp"
+			$File	"$RUBIKONDIR\rigidjoint.cpp"
+			$File	"$RUBIKONDIR\rncommon.cpp"
+			$File	"$RUBIKONDIR\sat.cpp"
+			$File	"$RUBIKONDIR\shape.cpp"
+			$File	"$RUBIKONDIR\simplex.cpp"
+			$File	"$RUBIKONDIR\sphereshape.cpp"
+			$File	"$RUBIKONDIR\sphericaljoint.cpp"
+			$File	"$RUBIKONDIR\toi.cpp"
+			$File	"$RUBIKONDIR\vehicle.cpp"
+			$File	"$RUBIKONDIR\vehicleaero.cpp"
+			$File	"$RUBIKONDIR\vehicleartificialforces.cpp"
+			$File	"$RUBIKONDIR\vehiclebodies.cpp"
+			$File	"$RUBIKONDIR\vehicledrivetrain.cpp"
+			$File	"$RUBIKONDIR\vehiclestabilizer.cpp"
+			$File	"$RUBIKONDIR\vehiclesteering.cpp"
+			$File	"$RUBIKONDIR\vehiclesuspension.cpp"
+			$File	"$RUBIKONDIR\vehicletires.cpp"
+			$File	"$RUBIKONDIR\wheelcontact.cpp"
+			$File	"$RUBIKONDIR\wheeljoint.cpp"
+			$File	"$RUBIKONDIR\world.cpp"
+		}
+
+		$Folder	"Quickhull"
+		{
+			$File	"$QUICKHULLDIR\qhConvex.cpp"
+			$File	"$QUICKHULLDIR\qhHalfEdge.cpp"
+		}
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"vrn_collide_trace.h"
+		$File	"vrn_collision.h"
+		$File	"vrn_collision_set.h"
+		$File	"vrn_constraint.h"
+		$File	"vrn_constraint_group.h"
+		$File	"vrn_contact_listener.h"
+		$File	"vrn_controller.h"
+		$File	"vrn_debugrender.h"
+		$File	"vrn_drag_controller.h"
+		$File	"vrn_environment.h"
+		$File	"vrn_fluid_controller.h"
+		$File	"vrn_friction_snapshot.h"
+		$File	"vrn_keyparser.h"
+		$File	"vrn_motion_controller.h"
+		$File	"vrn_object.h"
+		$File	"vrn_object_hash.h"
+		$File	"vrn_object_save.h"
+		$File	"vrn_physcollide.h"
+		$File	"vrn_physics.h"
+		$File	"vrn_player_controller.h"
+		$File	"vrn_saverestore.h"
+		$File	"vrn_shadow_controller.h"
+		$File	"vrn_source1_trace.h"
+		$File	"vrn_spring.h"
+		$File	"vrn_surfaceprops.h"
+		$File	"vrn_trace_visualizer.h"
+		$File	"vrn_util.h"
+		$File	"vrn_vehicle_controller.h"
+		$File	"vrn_vehicle_system.h"
+		$File	"vrn_vehicle_system_airboat.h"
+		$File	"vrn_vehicle_system_wheels.h"
+
+		$Folder	"Rubikon"
+		{
+			$File	"$RUBIKONDIR\capsuleshape.h"
+			$File	"$RUBIKONDIR\clipping.h"
+			$File	"$RUBIKONDIR\constraintsizes.h"
+			$File	"$RUBIKONDIR\contactgeometry.h"
+			$File	"$RUBIKONDIR\geometry.h"
+			$File	"$RUBIKONDIR\island.h"
+			$File	"$RUBIKONDIR\meshcontact.h"
+			$File	"$RUBIKONDIR\shapecast.h"
+			$File	"$RUBIKONDIR\simplex.h"
+			$File	"$RUBIKONDIR\timer.h"
+			$File	"$RUBIKONDIR\contactsolver.inl"
+			$File	"$RUBIKONDIR\jointsolver.inl"
+			$File	"$RUBIKONDIR\querysimd.inl"
+			$File	"$RUBIKONDIR\solver.inl"
+		}
+
+		$Folder	"Rubikon Public"
+		{
+			$File	"$SRCDIR\public\rubikon\array.h"
+			$File	"$SRCDIR\public\rubikon\body.h"
+			$File	"$SRCDIR\public\rubikon\broadphase.h"
+			$File	"$SRCDIR\public\rubikon\bvh.h"
+			$File	"$SRCDIR\public\rubikon\collide.h"
+			$File	"$SRCDIR\public\rubikon\contact.h"
+			$File	"$SRCDIR\public\rubikon\convexcontact.h"
+			$File	"$SRCDIR\public\rubikon\distancejoint.h"
+			$File	"$SRCDIR\public\rubikon\dynamictree.h"
+			$File	"$SRCDIR\public\rubikon\event.h"
+			$File	"$SRCDIR\public\rubikon\gjk.h"
+			$File	"$SRCDIR\public\rubikon\gjkfeatures.h"
+			$File	"$SRCDIR\public\rubikon\graphedge.h"
+			$File	"$SRCDIR\public\rubikon\hullshape.h"
+			$File	"$SRCDIR\public\rubikon\joint.h"
+			$File	"$SRCDIR\public\rubikon\mass.h"
+			$File	"$SRCDIR\public\rubikon\meshshape.h"
+			$File	"$SRCDIR\public\rubikon\param_types.h"
+			$File	"$SRCDIR\public\rubikon\pool.h"
+			$File	"$SRCDIR\public\rubikon\prismaticjoint.h"
+			$File	"$SRCDIR\public\rubikon\proxy.h"
+			$File	"$SRCDIR\public\rubikon\pulley.h"
+			$File	"$SRCDIR\public\rubikon\revolutejoint.h"
+			$File	"$SRCDIR\public\rubikon\rigidjoint.h"
+			$File	"$SRCDIR\public\rubikon\rncommon.h"
+			$File	"$SRCDIR\public\rubikon\rnmath.h"
+			$File	"$SRCDIR\public\rubikon\sat.h"
+			$File	"$SRCDIR\public\rubikon\serialize.h"
+			$File	"$SRCDIR\public\rubikon\serializehelpers.h"
+			$File	"$SRCDIR\public\rubikon\shape.h"
+			$File	"$SRCDIR\public\rubikon\sphereshape.h"
+			$File	"$SRCDIR\public\rubikon\sphericaljoint.h"
+			$File	"$SRCDIR\public\rubikon\toi.h"
+			$File	"$SRCDIR\public\rubikon\vehicle.h"
+			$File	"$SRCDIR\public\rubikon\vehicleaero.h"
+			$File	"$SRCDIR\public\rubikon\vehicleartificialforces.h"
+			$File	"$SRCDIR\public\rubikon\vehiclebodies.h"
+			$File	"$SRCDIR\public\rubikon\vehicledrivetrain.h"
+			$File	"$SRCDIR\public\rubikon\vehiclestabilizer.h"
+			$File	"$SRCDIR\public\rubikon\vehiclesteering.h"
+			$File	"$SRCDIR\public\rubikon\vehiclesuspension.h"
+			$File	"$SRCDIR\public\rubikon\vehicletires.h"
+			$File	"$SRCDIR\public\rubikon\wheelcontact.h"
+			$File	"$SRCDIR\public\rubikon\wheeljoint.h"
+			$File	"$SRCDIR\public\rubikon\world.h"
+			$File	"$SRCDIR\public\rubikon\geometry.inl"
+			$File	"$SRCDIR\public\rubikon\rnmath.inl"
+		}
+
+		$Folder	"Quickhull"
+		{
+			$File	"$QUICKHULLDIR\qhConvex.h"
+			$File	"$QUICKHULLDIR\qhHalfEdge.h"
+		}
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	"dmxloader"
+		$Lib	"mathlib"
+		$Lib	"tier2"
+	}
+}
